@@ -1,0 +1,6 @@
+[project]
+name = "kestrel"
+version = "0.1.0"
+description = "Interceptor drone that keeps flying when GPS is jammed, built on Elodin and grounded in real PX4 flight logs"
+requires-python = ">=3.13"
+dependencies = ["elodin==0.21.0", "numpy", "polars", "matplotlib", "pyulog"]

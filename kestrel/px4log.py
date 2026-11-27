@@ -20,6 +20,7 @@ TOPICS = [
     "vehicle_attitude",
     "actuator_outputs",
     "vehicle_status",
+    "vehicle_air_data",
 ]
 
 
@@ -40,6 +41,9 @@ class Flight:
     # motor outputs, PWM or normalized depending on the airframe
     out_t: np.ndarray
     outputs: np.ndarray
+    # barometric altitude, m (empty if the log has none)
+    baro_t: np.ndarray
+    baro_alt: np.ndarray
 
     @property
     def duration(self) -> float:
@@ -83,6 +87,12 @@ def load(path: str | Path) -> Flight:
     else:
         outputs, out_t = np.zeros((0, 4)), np.zeros(0)
 
+    air = _topic(ulog, "vehicle_air_data")
+    if air is not None and "baro_alt_meter" in air.data:
+        baro_t, baro_alt = t(air), _field(air, "baro_alt_meter")
+    else:
+        baro_t, baro_alt = np.zeros(0), np.zeros(0)
+
     return Flight(
         name=Path(path).stem,
         imu_t=t(imu),
@@ -95,4 +105,6 @@ def load(path: str | Path) -> Flight:
         q=q,
         out_t=out_t,
         outputs=outputs,
+        baro_t=baro_t,
+        baro_alt=baro_alt,
     )

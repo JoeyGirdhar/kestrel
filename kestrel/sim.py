@@ -90,7 +90,7 @@ def _kf_update(x, P, H, z, r):
     return x, P
 
 
-def build(track: Track, p: Params = Params()) -> tuple[el.World, el.System]:
+def build(track: Track, p: Params = Params(), center=None) -> tuple[el.World, el.System]:
     ref_pos = jnp.asarray(track.pos)
     ref_vel = jnp.asarray(track.vel)
     ref_acc = jnp.asarray(np.gradient(track.vel, track.dt, axis=0))
@@ -250,5 +250,8 @@ def build(track: Track, p: Params = Params()) -> tuple[el.World, el.System]:
         ],
         name="real",
     )
+    if center is not None:
+        # A fixed marker the editor camera can hang off; it never moves.
+        world.spawn([el.Body(world_pos=el.SpatialTransform(linear=jnp.asarray(np.asarray(center, dtype=float))))], name="center")
     system = ghost | flight_software | el.six_dof(sys=forces)
     return world, system

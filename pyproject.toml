@@ -4,3 +4,7 @@ version = "0.1.0"
 description = "A drone that keeps flying when GPS dies, built on Elodin and grounded in real PX4 flight logs"
 requires-python = ">=3.13"
 dependencies = ["elodin==0.21.0", "numpy", "polars", "matplotlib", "pyulog"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

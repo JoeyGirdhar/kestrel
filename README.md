@@ -2,6 +2,43 @@
 
 A drone that keeps flying when its GPS dies, simulated on [Elodin](https://github.com/elodin-sys/elodin) and grounded in real PX4 flight logs.
 
-Losing GPS is one of the most common ways small drones crash or fly away. Kestrel flies real recorded mission routes, loses GPS partway through, and falls back to its IMU, a downward optical flow sensor and its barometer to finish the route or get home.
+Losing GPS is one of the most common ways small drones crash or fly away. Kestrel flies real recorded routes, loses GPS partway through, and falls back to its IMU, a downward optical flow sensor and its barometer to stay on course.
 
-Work in progress. Everything is grounded in public PX4 flight logs: the drone model and sensor noise are fitted from them, the navigation filter is checked by replaying their real sensor data with GPS withheld, and each sim run is shown next to a ghost of the real flight it is based on.
+![Kestrel in the Elodin editor](docs/kestrel_run.gif)
+
+*A real 24 m/s PX4 flight (green ghost) flown by Kestrel (blue) and the same drone on IMU + baro only (orange), with GPS cut from 25 s to 85 s. Played back at 4x.*
+
+## Grounded in real flights
+
+Everything here comes from 36 public quadrotor logs from [PX4 Flight Review](https://review.px4.io) (CC BY):
+
+* **Drone model.** Rotor drag, IMU noise and thrust headroom are fitted from the logs (`scripts/fit_models.py`). Rotor drag comes out at 0.23 to 0.35 1/s across ten different airframes once the accelerometer is averaged over half a second.
+* **Navigation under GPS loss.** The navigation filter (`kestrel/nav.py`) is run on each flight's real recorded IMU, attitude and barometer, with GPS cut for 60 s partway through, and compared against where the drone actually was (`scripts/gps_outage_replay.py`).
+* **The sim.** The Elodin world (`kestrel/sim.py`) flies the same routes with the fitted constants, and replays the real flight next to it as a ghost.
+
+## Results
+
+Horizontal position error after losing GPS, median over 35 real flights:
+
+| | 10 s | 30 s | 60 s |
+|---|---|---|---|
+| IMU only | 6.5 m | 32.5 m | 93.9 m |
+| IMU + baro | 5.6 m | 31.7 m | 98.8 m |
+| **Kestrel (IMU + baro + flow)** | **1.9 m** | **4.4 m** | **7.9 m** |
+
+![GPS outage replay](out/gps_outage.png)
+
+The logs have no optical flow sensor, so flow is synthesized from each flight's logged velocity with the errors a small flow sensor really has (0.25 m/s noise, up to 8 % scale error, up to 0.1 m/s bias). IMU, attitude and barometer are the real recorded samples.
+
+In the Elodin sim on the route above, a 60 s outage leaves Kestrel within 5.7 m of where the real drone flew, while the same drone on IMU + baro drifts 180 m away before GPS comes back.
+
+## Running it
+
+Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `../kestrel-data/px4`.
+
+```bash
+python scripts/fit_models.py ../kestrel-data/px4 out
+python scripts/gps_outage_replay.py ../kestrel-data/px4 out && python scripts/plot_outage.py out
+python scripts/headless_run.py <log.ulg>
+python scripts/serve.py <log.ulg> run 0.0.0.0:2240   # then: elodin editor 127.0.0.1:2240
+```

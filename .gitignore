@@ -8,3 +8,4 @@ out/*
 !out/gps_outage.png
 !out/campaign.json
 assets/*.glb
+!out/campaign.png

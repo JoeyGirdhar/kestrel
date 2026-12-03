@@ -6,7 +6,7 @@ Losing GPS is one of the most common ways small drones crash or fly away. Kestre
 
 ![Kestrel in the Elodin editor](docs/kestrel_run.gif)
 
-*A real 24 m/s PX4 flight (green ghost) flown by Kestrel (blue) and the same drone on IMU + baro only (orange), with GPS cut from 25 s to 85 s. Played back at 4x.*
+*A real 24 m/s PX4 flight (green ghost) flown by Kestrel (blue trail) and the same drone on IMU + baro only (orange trail), with GPS cut from 25 s to 85 s. Top and chase views, played back at 4x.*
 
 ## Grounded in real flights
 
@@ -41,6 +41,8 @@ Each run flies a different real PX4 route and cuts GPS for 60 s at a random time
 | **Kestrel** | **6.2 m** | **12.8 m** | **20 / 24** |
 | IMU + baro | 76.7 m | 167.6 m | 0 / 24 |
 
+![Campaign](out/campaign.png)
+
 On one route (5405b887) the IMU + baro drone happened to end up slightly closer (10.6 m vs 12.6 m); the rest are in `out/campaign.json`.
 
 ## Running it
@@ -51,7 +53,7 @@ Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `..
 python scripts/fit_models.py ../kestrel-data/px4 out
 python scripts/gps_outage_replay.py ../kestrel-data/px4 out && python scripts/plot_outage.py out
 python scripts/headless_run.py <log.ulg>
-python scripts/campaign.py ../kestrel-data/px4 out 24
+python scripts/campaign.py ../kestrel-data/px4 out 24 && python scripts/plot_campaign.py out
 python -m pytest
 python scripts/serve.py <log.ulg> run 0.0.0.0:2240   # then: elodin editor 127.0.0.1:2240
 ```

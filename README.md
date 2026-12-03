@@ -32,6 +32,17 @@ The logs have no optical flow sensor, so flow is synthesized from each flight's 
 
 In the Elodin sim on the route above, a 60 s outage leaves Kestrel within 5.7 m of where the real drone flew, while the same drone on IMU + baro drifts 180 m away before GPS comes back.
 
+### Campaign: 24 real routes in the Elodin sim
+
+Each run flies a different real PX4 route and cuts GPS for 60 s at a random time (`scripts/campaign.py`). Worst distance from where the real drone actually flew, during the outage:
+
+| | median | worst | within 10 m |
+|---|---|---|---|
+| **Kestrel** | **6.2 m** | **12.8 m** | **20 / 24** |
+| IMU + baro | 76.7 m | 167.6 m | 0 / 24 |
+
+On one route (5405b887) the IMU + baro drone happened to end up slightly closer (10.6 m vs 12.6 m); the rest are in `out/campaign.json`.
+
 ## Running it
 
 Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `../kestrel-data/px4`.
@@ -40,5 +51,7 @@ Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `..
 python scripts/fit_models.py ../kestrel-data/px4 out
 python scripts/gps_outage_replay.py ../kestrel-data/px4 out && python scripts/plot_outage.py out
 python scripts/headless_run.py <log.ulg>
+python scripts/campaign.py ../kestrel-data/px4 out 24
+python -m pytest
 python scripts/serve.py <log.ulg> run 0.0.0.0:2240   # then: elodin editor 127.0.0.1:2240
 ```

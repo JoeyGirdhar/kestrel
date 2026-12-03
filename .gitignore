@@ -6,3 +6,4 @@ data/
 *.ulg
 out/*
 !out/gps_outage.png
+!out/campaign.json

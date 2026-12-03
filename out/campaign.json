@@ -1,0 +1,242 @@
+[
+ {
+  "route": "0ac1a1e2",
+  "outage_s": 60.0,
+  "speed_max": 10.058497202097117,
+  "kestrel_path_max": 11.008687842633988,
+  "kestrel_nav_end": 10.683260195199482,
+  "imu_only_path_max": 60.896458750981424,
+  "imu_only_nav_end": 61.27697646978213,
+  "gps_off_s": 34.34890121389908
+ },
+ {
+  "route": "1062f5c5",
+  "outage_s": 60.0,
+  "speed_max": 24.130085729474942,
+  "kestrel_path_max": 8.480102899077872,
+  "kestrel_nav_end": 4.099548247586998,
+  "imu_only_path_max": 88.12250437572136,
+  "imu_only_nav_end": 88.51399469338683,
+  "gps_off_s": 25.971960993801307
+ },
+ {
+  "route": "17cb4f32",
+  "outage_s": 60.0,
+  "speed_max": 22.880053411603,
+  "kestrel_path_max": 12.76508184429764,
+  "kestrel_nav_end": 6.4858860525651,
+  "imu_only_path_max": 37.40586211930964,
+  "imu_only_nav_end": 37.84397810539106,
+  "gps_off_s": 36.46494799778456
+ },
+ {
+  "route": "21d1e82b",
+  "outage_s": 60.0,
+  "speed_max": 10.309097206399535,
+  "kestrel_path_max": 4.092344081789434,
+  "kestrel_nav_end": 4.044754842924899,
+  "imu_only_path_max": 118.81634206777694,
+  "imu_only_nav_end": 119.62891714324748,
+  "gps_off_s": 32.43420072648409
+ },
+ {
+  "route": "242baf0e",
+  "outage_s": 60.0,
+  "speed_max": 17.293826156596072,
+  "kestrel_path_max": 5.887852902471891,
+  "kestrel_nav_end": 2.5479541493954794,
+  "imu_only_path_max": 41.220069126192094,
+  "imu_only_nav_end": 41.124362327915556,
+  "gps_off_s": 17.35443369719124
+ },
+ {
+  "route": "28456aea",
+  "outage_s": 60.0,
+  "speed_max": 5.370329691283847,
+  "kestrel_path_max": 5.6340007796464775,
+  "kestrel_nav_end": 5.02808680118476,
+  "imu_only_path_max": 115.89204983728403,
+  "imu_only_nav_end": 116.72600742289532,
+  "gps_off_s": 39.3905587909189
+ },
+ {
+  "route": "2eb92da6",
+  "outage_s": 60.0,
+  "speed_max": 5.167929707502902,
+  "kestrel_path_max": 6.063815807271277,
+  "kestrel_nav_end": 6.173454859728648,
+  "imu_only_path_max": 67.68376294143448,
+  "imu_only_nav_end": 68.44030214768006,
+  "gps_off_s": 34.02849254975882
+ },
+ {
+  "route": "307107cf",
+  "outage_s": 59.99999999999999,
+  "speed_max": 5.156669848841838,
+  "kestrel_path_max": 6.425110078710206,
+  "kestrel_nav_end": 6.471054654037234,
+  "imu_only_path_max": 109.7289588549563,
+  "imu_only_nav_end": 110.31268871329834,
+  "gps_off_s": 34.651607631923845
+ },
+ {
+  "route": "39e08fbe",
+  "outage_s": 60.00000000000001,
+  "speed_max": 5.97074091817666,
+  "kestrel_path_max": 4.622683707899937,
+  "kestrel_nav_end": 3.1354802286499743,
+  "imu_only_path_max": 101.15316462828905,
+  "imu_only_nav_end": 101.77863979560809,
+  "gps_off_s": 18.202840816888646
+ },
+ {
+  "route": "49ebd0ba",
+  "outage_s": 60.0,
+  "speed_max": 20.881753302605272,
+  "kestrel_path_max": 8.581358223432172,
+  "kestrel_nav_end": 6.648764738438909,
+  "imu_only_path_max": 23.600888439059364,
+  "imu_only_nav_end": 24.23958897319834,
+  "gps_off_s": 26.25964844738918
+ },
+ {
+  "route": "501bba47",
+  "outage_s": 60.0,
+  "speed_max": 15.50651100490345,
+  "kestrel_path_max": 6.879324245442244,
+  "kestrel_nav_end": 5.396482878958824,
+  "imu_only_path_max": 68.22335679804213,
+  "imu_only_nav_end": 68.39961928103568,
+  "gps_off_s": 24.26995060581453
+ },
+ {
+  "route": "5405b887",
+  "outage_s": 60.0,
+  "speed_max": 10.176749726372098,
+  "kestrel_path_max": 12.573240103063267,
+  "kestrel_nav_end": 12.620352318992255,
+  "imu_only_path_max": 10.557871281525717,
+  "imu_only_nav_end": 1.4155806901109587,
+  "gps_off_s": 38.16912472121504
+ },
+ {
+  "route": "614eca70",
+  "outage_s": 60.0,
+  "speed_max": 10.066228505280344,
+  "kestrel_path_max": 5.257312294049605,
+  "kestrel_nav_end": 5.51701226992055,
+  "imu_only_path_max": 17.339273363878725,
+  "imu_only_nav_end": 17.525167663421037,
+  "gps_off_s": 31.096628002016615
+ },
+ {
+  "route": "6908992b",
+  "outage_s": 60.0,
+  "speed_max": 19.498909310766575,
+  "kestrel_path_max": 9.975876756308192,
+  "kestrel_nav_end": 7.44919912289939,
+  "imu_only_path_max": 167.63507167023076,
+  "imu_only_nav_end": 166.38070211963242,
+  "gps_off_s": 35.56904033177075
+ },
+ {
+  "route": "786694d6",
+  "outage_s": 60.00000000000001,
+  "speed_max": 19.709009226795747,
+  "kestrel_path_max": 4.316165810607588,
+  "kestrel_nav_end": 2.8146521750756595,
+  "imu_only_path_max": 81.75573562808086,
+  "imu_only_nav_end": 82.0494281111124,
+  "gps_off_s": 26.085354970683277
+ },
+ {
+  "route": "84a6e7d3",
+  "outage_s": 60.0,
+  "speed_max": 19.59825515613693,
+  "kestrel_path_max": 11.30302594434644,
+  "kestrel_nav_end": 2.9137269560600094,
+  "imu_only_path_max": 110.8161111358674,
+  "imu_only_nav_end": 111.70638687009398,
+  "gps_off_s": 20.680968044619423
+ },
+ {
+  "route": "88033c41",
+  "outage_s": 60.0,
+  "speed_max": 10.451890154590739,
+  "kestrel_path_max": 4.628946773551761,
+  "kestrel_nav_end": 4.493551375657911,
+  "imu_only_path_max": 71.70829596774739,
+  "imu_only_nav_end": 72.39468305321995,
+  "gps_off_s": 28.864619675395872
+ },
+ {
+  "route": "8a2a3a6e",
+  "outage_s": 60.00000000000001,
+  "speed_max": 10.397157570857868,
+  "kestrel_path_max": 4.301456793969454,
+  "kestrel_nav_end": 3.812261687849528,
+  "imu_only_path_max": 121.24737249188583,
+  "imu_only_nav_end": 122.1960826811625,
+  "gps_off_s": 16.595431402604383
+ },
+ {
+  "route": "94089c0d",
+  "outage_s": 60.0,
+  "speed_max": 14.14866656543418,
+  "kestrel_path_max": 7.115071985316163,
+  "kestrel_nav_end": 7.280301159359575,
+  "imu_only_path_max": 50.20823020329302,
+  "imu_only_nav_end": 50.306874016251065,
+  "gps_off_s": 35.69077929981455
+ },
+ {
+  "route": "9b3e611b",
+  "outage_s": 60.0,
+  "speed_max": 5.315134501614662,
+  "kestrel_path_max": 4.780308204476831,
+  "kestrel_nav_end": 2.7779826932179,
+  "imu_only_path_max": 101.74567447422722,
+  "imu_only_nav_end": 102.5380323821599,
+  "gps_off_s": 30.79160997805162
+ },
+ {
+  "route": "a671f8b5",
+  "outage_s": 60.0,
+  "speed_max": 15.755281419829455,
+  "kestrel_path_max": 4.156348262347726,
+  "kestrel_nav_end": 4.188340007483223,
+  "imu_only_path_max": 49.52869739679087,
+  "imu_only_nav_end": 49.79004949165338,
+  "gps_off_s": 33.95219350213435
+ },
+ {
+  "route": "a9881189",
+  "outage_s": 60.0,
+  "speed_max": 15.12137620850574,
+  "kestrel_path_max": 6.776148256388497,
+  "kestrel_nav_end": 6.541049799927253,
+  "imu_only_path_max": 154.03425710174776,
+  "imu_only_nav_end": 154.87799273080117,
+  "gps_off_s": 23.863149203246707
+ },
+ {
+  "route": "af5a46e9",
+  "outage_s": 60.0,
+  "speed_max": 5.210417068732334,
+  "kestrel_path_max": 5.410023981515161,
+  "kestrel_nav_end": 5.203529366574904,
+  "imu_only_path_max": 120.11643339091152,
+  "imu_only_nav_end": 120.99575111595703,
+  "gps_off_s": 39.26745060987258
+ },
+ {
+  "route": "c090400c",
+  "outage_s": 60.00000000000001,
+  "speed_max": 18.944719653444928,
+  "kestrel_path_max": 8.26008913307408,
+  "kestrel_nav_end": 4.3879241830902735,
+  "imu_only_path_max": 41.033885685060255,
+  "imu_only_nav_end": 41.92749217289325,
+  "gps_off_s": 37.32802803305494
+ }
+]

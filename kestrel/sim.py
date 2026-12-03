@@ -64,6 +64,7 @@ GpsOk = vec("gps_ok", 1)
 NavError = vec("nav_error", 1)  # estimate vs truth, horizontal
 PathError = vec("path_error", 1)  # where the drone is vs where the real drone was
 GhostMarker = vec("ghost_marker", 1)
+SimTime = vec("sim_time", 1)  # s; history() does not keep every tick, so record time
 
 
 def _noise(key, tick, salt, shape, sigma):
@@ -127,7 +128,7 @@ def build(track: Track, p: Params = Params(), center=None) -> tuple[el.World, el
     def flight_software(
         tick: el.Query[el.SimulationTick],
         q: el.Query[el.WorldPos, el.WorldVel, NavX, NavP, Aiding, Salt, ThrustDir, ThrustAccel],
-    ) -> el.Query[el.WorldPos, el.WorldVel, NavX, NavP, ThrustDir, ThrustAccel, GpsOk, NavError, PathError]:
+    ) -> el.Query[el.WorldPos, el.WorldVel, NavX, NavP, ThrustDir, ThrustAccel, GpsOk, NavError, PathError, SimTime]:
         k = tick[0]
         t = k * DT
         p_ref, v_ref, a_ref, _ = ref_at(k)
@@ -200,10 +201,11 @@ def build(track: Track, p: Params = Params(), center=None) -> tuple[el.World, el
                 jnp.array([jnp.where(gps_ok, 1.0, 0.0)]),
                 jnp.array([jnp.linalg.norm(x[:2] - r[:2])]),
                 jnp.array([jnp.linalg.norm(r - p_ref)]),
+                jnp.array([t]),
             )
 
         return q.map(
-            (el.WorldPos, el.WorldVel, NavX, NavP, ThrustDir, ThrustAccel, GpsOk, NavError, PathError),
+            (el.WorldPos, el.WorldVel, NavX, NavP, ThrustDir, ThrustAccel, GpsOk, NavError, PathError, SimTime),
             update,
         )
 
@@ -236,6 +238,7 @@ def build(track: Track, p: Params = Params(), center=None) -> tuple[el.World, el
                 el.C(GpsOk, jnp.array([1.0])),
                 el.C(NavError, jnp.array([0.0])),
                 el.C(PathError, jnp.array([0.0])),
+                el.C(SimTime, jnp.array([0.0])),
             ],
             name=name,
         )

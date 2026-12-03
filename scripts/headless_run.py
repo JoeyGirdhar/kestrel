@@ -22,10 +22,10 @@ world, system = build(track, p)
 ex = world.build(system, simulation_rate=RATE_HZ)
 ex.run(int(seconds * RATE_HZ), show_progress=False)
 
-names = ["kestrel.nav_error", "kestrel.path_error", "imu_only.nav_error", "imu_only.path_error", "kestrel.gps_ok"]
+names = ["kestrel.sim_time", "kestrel.nav_error", "kestrel.path_error", "imu_only.nav_error", "imu_only.path_error", "kestrel.gps_ok"]
 df = ex.history(names)
 col = {n: np.asarray(df[n].to_numpy()).reshape(len(df), -1)[:, 0] for n in names}
-t = np.arange(len(df)) / RATE_HZ
+t = col["kestrel.sim_time"]
 for label, (a, b) in {"with GPS": (5, p.gps_off_s), "GPS lost": (p.gps_off_s, p.gps_on_s), "GPS back": (p.gps_on_s + 10, seconds)}.items():
     m = (t >= a) & (t < b)
     print(

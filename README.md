@@ -45,7 +45,7 @@ On one route (5405b887) the IMU + baro drone happened to end up slightly closer 
 
 ## Running it
 
-Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `../kestrel-data/px4`.
+Needs Python 3.13 and the dependencies in `pyproject.toml`, plus PX4 logs in `../kestrel-data/px4`. The editor scene uses Elodin's EDU-450 drone model (Apache-2.0): put `assets/edu-450-v2-drone.glb` from the Elodin repo in `assets/` and set `ELODIN_ASSETS` to that folder.
 
 ```bash
 python scripts/fit_models.py ../kestrel-data/px4 out

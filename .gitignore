@@ -7,3 +7,4 @@ data/
 out/*
 !out/gps_outage.png
 !out/campaign.json
+assets/*.glb

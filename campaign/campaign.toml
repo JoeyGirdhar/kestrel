@@ -1,0 +1,14 @@
+timeout = "900s"
+retries = 0
+continue_on_error = true
+
+[resources]
+db_port = 2240
+port_stride = 40
+
+[retention]
+keep_run_db = "never"
+
+[hooks]
+post_run = "campaign/hooks/score.py"
+post_campaign = "campaign/hooks/report.py"

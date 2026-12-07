@@ -1,0 +1,12 @@
+[monte_carlo]
+n_samples = 120
+seed = 7
+method = "lhs"
+
+# Which real route (index into ROUTES in main.py), how long GPS is jammed, when
+# the jamming starts, and the sensor-noise draw.
+[monte_carlo.variables]
+route = { dist = "uniform", min = 0.0, max = 12.0 }
+outage_s = { dist = "uniform", min = 10.0, max = 150.0 }
+gps_off_s = { dist = "uniform", min = 15.0, max = 35.0 }
+noise_seed = { dist = "uniform", min = 0.0, max = 100000.0 }

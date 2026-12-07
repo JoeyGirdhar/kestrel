@@ -135,6 +135,9 @@ GpsOk = vec("gps_ok", 1)
 NavError = vec("nav_error", 1)
 PathError = vec("path_error", 1)
 SimTime = vec("sim_time", 1)
+# Latched in-sim for Monte Carlo: [worst path error while GPS is jammed,
+# worst nav error while jammed, lowest altitude reached].
+OutageMax = vec("outage_max", 3)
 GhostMarker = vec("ghost_marker", 1)
 Center = vec("center_marker", 1)
 
@@ -197,8 +200,10 @@ def build(track: Track, p: FlightParams = FlightParams(), seconds: float = 120.0
     @el.system
     def guidance(
         tick: el.Query[el.SimulationTick],
-        q: el.Query[el.WorldPos, el.WorldVel, sensors.Accel, mekf.AttEst, NavX, NavP, PosInt, Aiding, Salt],
-    ) -> el.Query[control.AngleDesired, control.ThrottleCmd, NavX, NavP, PosInt, GpsOk, NavError, PathError, SimTime]:
+        q: el.Query[el.WorldPos, el.WorldVel, sensors.Accel, mekf.AttEst, NavX, NavP, PosInt, Aiding, Salt, OutageMax],
+    ) -> el.Query[
+        control.AngleDesired, control.ThrottleCmd, NavX, NavP, PosInt, GpsOk, NavError, PathError, SimTime, OutageMax
+    ]:
         k = tick[0]
         t = k * DT
         p_ref, v_ref, a_ref, _ = ref_at(k)
@@ -206,7 +211,7 @@ def build(track: Track, p: FlightParams = FlightParams(), seconds: float = 120.0
         gps_tick = (k % 60) == 0  # 5 Hz
         aid_tick = (k % 30) == 0  # 10 Hz
 
-        def update(pos, vel, accel, att_est, x, P_flat, pint, aiding, salt):
+        def update(pos, vel, accel, att_est, x, P_flat, pint, aiding, salt, omax):
             r, v = pos.linear(), vel.linear()
             P = P_flat.reshape(9, 9)
 
@@ -275,6 +280,16 @@ def build(track: Track, p: FlightParams = FlightParams(), seconds: float = 120.0
             angle = jnp.array([roll, pitch, 0.0])
             throttle = jnp.array([jnp.interp(cfg.mass * mag, thrust_table, throttle_table) + pint[2]])
 
+            nav_err = jnp.linalg.norm(x[:2] - r[:2])
+            path_err = jnp.linalg.norm(r - p_ref)
+            jammed = ~gps_ok
+            omax_new = jnp.array(
+                [
+                    jnp.where(jammed, jnp.maximum(omax[0], path_err), omax[0]),
+                    jnp.where(jammed, jnp.maximum(omax[1], nav_err), omax[1]),
+                    jnp.minimum(omax[2], r[2]),
+                ]
+            )
             return (
                 angle,
                 throttle,
@@ -282,13 +297,14 @@ def build(track: Track, p: FlightParams = FlightParams(), seconds: float = 120.0
                 P.reshape(81),
                 pint,
                 jnp.array([jnp.where(gps_ok, 1.0, 0.0)]),
-                jnp.array([jnp.linalg.norm(x[:2] - r[:2])]),
-                jnp.array([jnp.linalg.norm(r - p_ref)]),
+                jnp.array([nav_err]),
+                jnp.array([path_err]),
                 jnp.array([t]),
+                omax_new,
             )
 
         return q.map(
-            (control.AngleDesired, control.ThrottleCmd, NavX, NavP, PosInt, GpsOk, NavError, PathError, SimTime),
+            (control.AngleDesired, control.ThrottleCmd, NavX, NavP, PosInt, GpsOk, NavError, PathError, SimTime, OutageMax),
             update,
         )
 
@@ -318,6 +334,7 @@ def build(track: Track, p: FlightParams = FlightParams(), seconds: float = 120.0
                 el.C(NavError, jnp.array([0.0])),
                 el.C(PathError, jnp.array([0.0])),
                 el.C(SimTime, jnp.array([0.0])),
+                el.C(OutageMax, jnp.array([0.0, 0.0, 1.0e9])),
             ],
             name=name,
         )

@@ -1,0 +1,10 @@
+Kestrel GPS-jamming margin: 120 valid runs of 120, pass = within 10 m of the real flight while jammed
+
+  jammed for |                      Kestrel |                   IMU + baro
+  10-40   s  |  26/26  ( 86.8-100.0 %) |   0/26  (  0.0- 13.2 %)
+  40-70   s  |  24/25  ( 79.6- 99.9 %) |   0/25  (  0.0- 13.7 %)
+  70-100  s  |  22/26  ( 65.1- 95.6 %) |   0/26  (  0.0- 13.2 %)
+ 100-130  s  |  18/26  ( 48.2- 85.7 %) |   0/26  (  0.0- 13.2 %)
+ 130-150  s  |   9/17  ( 27.8- 77.0 %) |   0/17  (  0.0- 19.5 %)
+
+Margin: no band clears >= 90 % at 95 % confidence; more runs per band needed to claim one

@@ -1,0 +1,14 @@
+# Certification run: is Kestrel within 10 m of the real flight in >= 95 % of
+# 10-40 s jamming events, at 95 % confidence? With zero failures that needs
+# 59 runs (0.95^59 < 0.05). Fresh seed, so none of these draws were used to
+# tune anything.
+[monte_carlo]
+n_samples = 59
+seed = 20261206
+method = "lhs"
+
+[monte_carlo.variables]
+route = { dist = "uniform", min = 0.0, max = 12.0 }
+outage_s = { dist = "uniform", min = 10.0, max = 40.0 }
+gps_off_s = { dist = "uniform", min = 15.0, max = 35.0 }
+noise_seed = { dist = "uniform", min = 0.0, max = 100000.0 }

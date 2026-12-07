@@ -9,3 +9,9 @@ out/*
 !out/campaign.json
 assets/*.glb
 !out/campaign.png
+!out/margin.png
+!out/margin.txt
+!out/margin.json
+!out/mc_runs/
+!out/cert_runs/
+!out/cert_margin.txt

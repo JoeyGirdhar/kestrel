@@ -3,7 +3,7 @@ retries = 0
 continue_on_error = true
 
 [resources]
-db_port = 2240
+db_port = 3240
 port_stride = 40
 
 [retention]

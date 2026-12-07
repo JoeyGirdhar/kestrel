@@ -1,0 +1,11 @@
+{
+  "outage_s": 39.09780826623234,
+  "kestrel_nav_max": 2.46792249549765,
+  "baro_path_max": 718.1633527054279,
+  "gps_off_s": 20.136075678332965,
+  "kestrel_min_alt": 38.36575861386865,
+  "baro_nav_max": 773.4701982483319,
+  "baro_min_alt": 35.86129972745611,
+  "kestrel_path_max": 2.515689768438315,
+  "route": "2eb92da6"
+}

@@ -26,6 +26,14 @@ Median worst drift is **6.0 m for Kestrel** and **1.4 km for IMU + baro**; the w
 
 A separate 59-run certification on a fresh seed (`campaign/spec_cert.toml`) asked whether Kestrel stays within 10 m in at least 95 % of 10 to 40 s jamming events. It does not certify: 57/59 passed, which is 88.3 to 99.6 % at 95 % confidence (Clopper-Pearson). The two misses were 13.1 m and 15.3 m, both on 35-38 s jams, and every run stayed within 16 m.
 
+## What to keep in mind
+
+* **The IMU + baro baseline in the sim is inflated by the attitude estimate.** The drone example's MEKF is off by a median 4 to 8 degrees of tilt while the drone maneuvers, even with GPS (`scripts/mekf_tilt_check.py`; it treats the accelerometer as a gravity reference, which only holds in steady flight). Without GPS, a drone on IMU + baro turns that tilt error straight into drift, so the 1.4 km median above is mostly the MEKF. On real recorded IMU data with PX4's own attitude, the same IMU + baro drift is about 94 m after 60 s (table below). Kestrel holds in both: about 8 m on real IMU data and about 6 m in the sim, because flow corrects velocity directly.
+* **Optical flow is synthesized** from the true velocity with a small flow sensor's errors, since none of the logs have a flow sensor.
+* **Jamming is modeled as GPS simply disappearing.** No spoofing, multipath or partial degradation.
+* **Attitude control flies on the true attitude**, as in Elodin's example; only navigation uses the MEKF.
+* **Envelope.** 12 routes up to 12 m/s; the 450-class drone at thrust/weight 2 can't track the faster racing-style logs even with GPS.
+
 ## Flying on Elodin's drone stack
 
 `kestrel/elodin_drone/` is Elodin's drone example (EDU-450 thrust curve, motor RPM model, attitude and rate controllers, IMU and MEKF, 900 Hz inner loop), vendored under Apache-2.0. `kestrel/flight.py` replaces the example's scripted attitude plan with navigation and guidance:
